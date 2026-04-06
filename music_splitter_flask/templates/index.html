@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Music Splitter | Senior Edition</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    <main class="container">
+        <header>
+            <h1 class="glow-text">AI Music Splitter</h1>
+            <p class="subtitle">Separate vocals, drums, bass, and more with state-of-the-art AI.</p>
+        </header>
+
+        <section class="upload-card">
+            <div id="drop-zone" class="drop-zone">
+                <div class="icon-box">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                </div>
+                <p>Drag & Drop your MP3/WAV here</p>
+                <span>or click to browse</span>
+                <input type="file" id="file-input" hidden accept=".mp3,.wav">
+            </div>
+
+            <div class="settings">
+                <label>Separation Mode:</label>
+                <div class="radio-group">
+                    <input type="radio" id="stems-2" name="stems" value="2">
+                    <label for="stems-2">2 Stems (Vocals + Other)</label>
+                    <input type="radio" id="stems-4" name="stems" value="4" checked>
+                    <label for="stems-4">4 Stems (Full Mix)</label>
+                </div>
+            </div>
+
+            <button id="process-btn" class="btn disabled" disabled>Split Music Now</button>
+        </section>
+
+        <section id="processing-status" class="status-card hidden">
+            <div class="loader-box">
+                <div class="spinner"></div>
+                <p id="status-msg">Analyzing audio...</p>
+            </div>
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+        </section>
+
+        <section id="results-card" class="results-card hidden">
+            <h3>Separation Complete! 🎉</h3>
+            <div id="download-list" class="download-list">
+                <!-- Stems will appear here -->
+            </div>
+            <button onclick="location.reload()" class="btn-alt">Split Another File</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 AI Music Splitter v2.0 | Powered by Meta Demucs v4</p>
+    </footer>
+
+    <script src="/static/js/main.js"></script>
+</body>
+</html>
